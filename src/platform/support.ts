@@ -2,7 +2,7 @@ import { createLogger } from '../core/logger'
 
 const log = createLogger('Support')
 
-export const SUPPORT_URL = 'https://github.com/pinguarmy/ai-chat-exporter/issues'
+export const SUPPORT_URL = 'https://github.com/hycarbon-b/share-md/issues'
 export const UNINSTALL_URL = 'https://pinguarmy.github.io/ai-chat-exporter/uninstall.html'
 
 /** Register on worker startup too, so existing installations receive the URL. */

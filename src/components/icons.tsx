@@ -125,7 +125,7 @@ export const GithubChip = ({
   style?: CSSProperties
 }) => (
   <a
-    href="https://github.com/pinguarmy/ai-chat-exporter"
+    href="https://github.com/hycarbon-b/share-md-browser-extension"
     target="_blank"
     rel="noopener noreferrer"
     className="github-chip"

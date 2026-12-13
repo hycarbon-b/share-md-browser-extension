@@ -1,14 +1,13 @@
 <div align="center">
 
-# AI Chat Exporter
+# Share-MD 对话导出
 
 [English](README.md) | 简体中文
 
-**把 ChatGPT、Gemini、Claude、DeepSeek、Grok 的对话导出为清晰的 PDF、Markdown 或 ZIP 归档。完全免费，无付费墙，无需注册账号，不做追踪。**
+**将 AI 对话下载到本地，或把选中的消息导入 Share-MD。**
 
-[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-blue?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/ai-chat-exporter/kdafdajkiljhghecdkeogldafhjgmgpk)
-[![Firefox Add-on](https://img.shields.io/badge/Firefox-Add--on-orange?logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/pinguarmy-ai-chat-exporter/)
-[![Edge Extension](https://img.shields.io/badge/Edge-Extension-blue?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/ai-chat-exporter/ndjcmigocoflghenpchbldpkaccechpg)
+本插件基于 [pinguarmy/ai-chat-exporter](https://github.com/pinguarmy/ai-chat-exporter) 二次开发，保留上游 MIT 许可。
+
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/pinguarmy/ai-chat-exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/pinguarmy/ai-chat-exporter/actions/workflows/ci.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -26,16 +25,14 @@
 
 ## 安装
 
-最新版本：**v1.6.0**。安装包见 [GitHub Releases](https://github.com/pinguarmy/ai-chat-exporter/releases)，改动见[更新说明](docs/releases/1.6.0.md)。商店审核通常比 GitHub 慢，几天内商店里可能还是上一个版本。
+本 fork 尚未上架；上游商店版本不含 Share-MD 导入功能。
 
-| 浏览器 | 获取方式 |
-| --- | --- |
-| Chrome | [Chrome 应用商店](https://chromewebstore.google.com/detail/ai-chat-exporter/kdafdajkiljhghecdkeogldafhjgmgpk) |
-| Firefox | [Firefox 附加组件](https://addons.mozilla.org/en-US/firefox/addon/pinguarmy-ai-chat-exporter/) |
-| Edge | [Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/ai-chat-exporter/ndjcmigocoflghenpchbldpkaccechpg) |
-| 以上任一浏览器 | [GitHub Releases](https://github.com/pinguarmy/ai-chat-exporter/releases)（ZIP 安装包；从源码构建见 [CONTRIBUTING.md](CONTRIBUTING.md)） |
+1. 使用 `package.json` 支持的 Node.js 版本，运行 `npm ci`。
+2. 运行 `npx wxt build -b chrome`，或用 `npx wxt build -b edge` 构建 Edge 版。
+3. 在 `chrome://extensions` 或 `edge://extensions` 启用开发者模式，加载 `build/chrome-mv3` 或 `build/edge-mv3`。
+4. 在快速导出或预览页点 **「导入到 Share-MD」**。如未登录，先登录，再选择可写文件夹并确认。每次导入一份 Markdown，不覆盖已有文档、不触发站点构建；本地下载保持不变。
 
-扩展界面支持英文、简体中文、繁体中文、德语、日语、韩语。
+生产构建需要主站先部署 `/extension/import`。本地联调运行 `npx wxt build -b chrome --mode development`，加载 `build/chrome-mv3-dev`，让本地 Worker 监听 `http://127.0.0.1:8787`。
 
 ## 支持的平台与格式
 
@@ -66,11 +63,11 @@
 
 ## 隐私
 
-导出内容在你的浏览器本地生成，不会发送到扩展运营方的服务器。扩展只会与你已登录的 AI 平台通信，不使用统计分析或追踪，设置保存在浏览器本地存储中，源码可供审查。完整说明见[隐私政策](PRIVACY.md)（[网页版](https://pinguarmy.github.io/ai-chat-exporter/PRIVACY.md)，英文）。
+本地导出在浏览器内生成。只有点击 **「确认导入」** 时，才会将 Markdown 发送到 Share-MD。插件不使用分析或追踪。详见[隐私政策](PRIVACY.md)。
 
 ## 反馈与支持
 
-无需 GitHub 账号，可发邮件至 [extensions@pengyuhao.com](mailto:extensions@pengyuhao.com)，也可以在 [GitHub Issues](https://github.com/pinguarmy/ai-chat-exporter/issues) 提交问题。**请不要发送私人聊天记录、凭据或未打码的导出文件。** [可选的反馈页面](https://pinguarmy.github.io/ai-chat-exporter/uninstall.html)只在你点击提交后才会把内容私下发给维护者，不需要账号，也不会唤起邮件程序或自动提交。反馈的处理与保留方式见[隐私政策](PRIVACY.md)。
+请在 [Share-MD Issues](https://github.com/hycarbon-b/share-md/issues) 提交问题，不要附上私人聊天、凭据或未打码的导出文件。
 
 ## 参与开发
 

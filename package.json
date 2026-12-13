@@ -82,7 +82,7 @@
   },
   "manifest": {
     "default_locale": "en",
-    "homepage_url": "https://github.com/pinguarmy/ai-chat-exporter#readme",
+    "homepage_url": "https://github.com/hycarbon-b/share-md-browser-extension#readme",
     "permissions": [
       "storage",
       "activeTab",

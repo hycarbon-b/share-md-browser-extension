@@ -4,6 +4,7 @@
  */
 
 import { Pill } from '../Pill'
+import { ShareMdImportButton } from '../ShareMdImportButton'
 import { ExportButton } from '../ExportButton'
 import { FormatSelector } from '../FormatSelector'
 import { ExportDiagnostics } from '../ExportDiagnostics'
@@ -208,6 +209,16 @@ export function CurrentConversationView({
           locale={locale}
           archiveBundle={settings?.archiveBundle}
         />
+        {!snapshotFallback && (
+          <ShareMdImportButton
+            conversation={conversation}
+            settings={settings ?? undefined}
+            locale={locale}
+            disabled={loading}
+            className="btn btn-outline mt-2"
+            onError={setError}
+          />
+        )}
         {loading && (
           <button
             type="button"

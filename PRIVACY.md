@@ -1,17 +1,15 @@
-# Privacy Policy — AI Chat Exporter
+# Privacy Policy — Share-MD Chat Exporter
 
-**Last updated: October 2026**
+**Last updated: December 13, 2026**
 
 ## Overview
 
-AI Chat Exporter is a browser extension that helps you export your AI chat conversations
-to PDF and Markdown files. All processing happens locally in your browser.
+Share-MD Chat Exporter is a browser extension that helps you export your AI chat conversations
+to Markdown, PDF or ZIP files. Formatting and local downloads happen in your browser.
 
 ## Data Collection
 
-**Conversation exports stay local and are not sent to extension-operated servers.**
-Separately, the optional feedback website stores only feedback you explicitly submit,
-as described below. We do not sell your data.
+**Local downloads are not sent to Share-MD.** If you choose **Import to Share-MD**, the extension stages the generated Markdown in extension-local storage. Only the Share-MD picker tab that the extension opened can retrieve it. The picker requests the Markdown when you confirm, then sends it with the chosen path to Share-MD. The draft is available for up to 20 minutes, and removed on cancellation, success or tab closure when the browser can complete cleanup. Share-MD authentication stays on Share-MD. AI platform credentials and raw provider responses are not sent as part of this import. Delete imported copies from your Share-MD workspace if you no longer want them.
 
 The extension accesses the following data solely to perform exports:
 
@@ -52,32 +50,7 @@ The extension accesses the following AI platforms using your existing signed-in 
 - `deepseek.com` / `chat.deepseek.com`
 - `grok.com` / `www.grok.com`
 
-No export data is sent to extension-operated servers. No analytics, telemetry, or tracking.
-
-## Third-Party Services
-
-The extension does not integrate with third-party analytics or advertising.
-After uninstalling, your browser may open our optional feedback page hosted on
-GitHub Pages. Visiting it makes an ordinary web request to GitHub; no chat data,
-account identifier, or extension settings are included in the URL. The page uses
-no analytics or local storage and sends no feedback automatically. Clicking
-**Submit feedback** sends your selected reasons, optional text (up to 600 characters),
-optional contact details (up to 200 characters, used only to reply to your feedback), page language, and a random submission ID to `feedback.pengyuhao.com`, hosted on
-Cloudflare Workers with D1 storage. No email or GitHub account is required. Feedback
-is visible only through the password-protected maintainer dashboard, not published
-as an issue. Do not include private conversations or credentials.
-
-Feedback is retained for up to 180 days, with daily cleanup. To prevent abuse, the
-service transiently processes the request IP address and stores only a salted,
-time-bucketed HMAC for rate limiting; these counters expire and are cleaned up after
-48 hours. The application does not store raw IP addresses, browser fingerprints,
-chat content, or extension settings, and application request logging is disabled.
-Cloudflare still processes network requests under its own policies. The admin panel
-uses a secure session cookie; the public feedback submission sends no credentials.
-If you need removal of identifiable feedback, contact the support address below
-with sufficient details to locate it. Anonymous submissions cannot always be linked
-to a person. The independent GitHub help link leads to public support, subject to
-GitHub's privacy policy; it does not prefill your private feedback.
+The extension sends no analytics, telemetry, or tracking data. Only a confirmed Share-MD import submits a Markdown file to Share-MD.
 
 ## Data Deletion
 

@@ -12,7 +12,6 @@
  * `startBackground()` is invoked by the WXT entry (src/entrypoints/background.ts)
  * during the worker's synchronous top-level run, and by `./index` for tests.
  */
-import { registerUninstallFeedback } from '../platform/support'
 import { registerDownloadListeners } from './downloads'
 import {
   allowContentScriptSessionStorage,
@@ -28,7 +27,6 @@ import { registerRecoveryListeners, startRecoveryInitialization } from './recove
 import { onRuntimeMessage } from './router'
 
 export function startBackground(): void {
-  void registerUninstallFeedback()
   registerInstallListener()
   void allowContentScriptSessionStorage()
   initializeManualBackgroundJobs()

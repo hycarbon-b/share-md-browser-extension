@@ -12,6 +12,7 @@ import type {
 } from '../platform/background-messages'
 import { isBackgroundRequest } from '../platform/background-messages'
 import type { MessagePayload } from '../core/types'
+import { openShareMdPicker } from './share-md-import'
 import { persistSettingsPatch } from '../platform/settings-store'
 import {
   handleCancelForegroundConversationDetailRequest,
@@ -53,6 +54,7 @@ export type BackgroundHandlerTable = { [T in BackgroundRequestType]: BackgroundH
 export const HANDLERS: BackgroundHandlerTable = {
   START_MANUAL_EXPORT: handleStartManualExport,
   STOP_MANUAL_EXPORT: handleStopManualExport,
+  OPEN_SHARE_MD_PICKER: openShareMdPicker,
   PATCH_SETTINGS: async ({ data }) => ({ data: await persistSettingsPatch(data) }),
   STORE_PREVIEW_SNAPSHOT: handleStorePreviewSnapshot,
   STORE_PAGE_SNAPSHOT_PREVIEW: handleStorePageSnapshotPreview,
@@ -91,8 +93,7 @@ export async function handleMessage(
   message: MessagePayload,
   sender: chrome.runtime.MessageSender
 ): Promise<BackgroundResponse> {
-  // Only this extension's own contexts may drive the worker. There is no
-  // externally_connectable today, but never rely on the manifest alone.
+  // The web picker has a separate, narrowly scoped external handler.
   if (sender.id !== chrome.runtime.id) {
     return { error: 'Unauthorized message sender' }
   }

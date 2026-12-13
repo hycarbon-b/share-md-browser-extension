@@ -1,14 +1,13 @@
 <div align="center">
 
-# AI Chat Exporter
+# Share-MD Chat Exporter
 
 English | [简体中文](README.zh-CN.md)
 
-**Export ChatGPT, Gemini, Claude, DeepSeek & Grok conversations to clean PDF, Markdown or ZIP archives. 100% free. No paywalls. No accounts. No tracking.**
+**Export AI conversations locally or import selected messages into Share-MD.**
 
-[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-blue?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/ai-chat-exporter/kdafdajkiljhghecdkeogldafhjgmgpk)
-[![Firefox Add-on](https://img.shields.io/badge/Firefox-Add--on-orange?logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/pinguarmy-ai-chat-exporter/)
-[![Edge Extension](https://img.shields.io/badge/Edge-Extension-blue?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/ai-chat-exporter/ndjcmigocoflghenpchbldpkaccechpg)
+This is the Share-MD fork of [pinguarmy/ai-chat-exporter](https://github.com/pinguarmy/ai-chat-exporter), under the upstream MIT license.
+
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/pinguarmy/ai-chat-exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/pinguarmy/ai-chat-exporter/actions/workflows/ci.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -26,16 +25,14 @@ English | [简体中文](README.zh-CN.md)
 
 ## Install
 
-Latest release: **v1.6.0**. See [GitHub Releases](https://github.com/pinguarmy/ai-chat-exporter/releases) for downloads and [release notes](docs/releases/1.6.0.md); store review can lag behind GitHub, so a store may still offer the previous version for a few days.
+This fork is not in the browser stores yet. Upstream store packages do not include Share-MD import.
 
-| Browser | Get it |
-| --- | --- |
-| Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/ai-chat-exporter/kdafdajkiljhghecdkeogldafhjgmgpk) |
-| Firefox | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/pinguarmy-ai-chat-exporter/) |
-| Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ai-chat-exporter/ndjcmigocoflghenpchbldpkaccechpg) |
-| Any of the above | [GitHub Releases](https://github.com/pinguarmy/ai-chat-exporter/releases) (ZIP packages; build from source is described in [CONTRIBUTING.md](CONTRIBUTING.md)) |
+1. Use a Node version supported by `package.json` and run `npm ci`.
+2. Run `npx wxt build -b chrome` (or `npx wxt build -b edge`).
+3. In `chrome://extensions` or `edge://extensions`, enable Developer mode and load `build/chrome-mv3` or `build/edge-mv3` as an unpacked extension.
+4. In Quick Export or Preview, choose **Import to Share-MD**. Sign in if needed, choose a writable folder, and confirm. It imports one Markdown file without overwriting or starting a site build. Local downloads are unchanged.
 
-The interface is available in English, 简体中文, 繁體中文, Deutsch, 日本語 and 한국어.
+The production build needs the Share-MD `/extension/import` route deployed. Build against a local Share-MD Worker at `http://127.0.0.1:8787` with `npx wxt build -b chrome --mode development`, then load `build/chrome-mv3-dev`.
 
 ## Supported platforms and formats
 
@@ -66,11 +63,11 @@ Everything else, including selection and preview, bulk and background exports, f
 
 ## Privacy
 
-Exports are built in your browser and are not sent to extension-operated servers. The extension talks only to the AI platform you are already signed in to, uses no analytics or tracking, and keeps settings in local browser storage. The source is fully auditable. Read the full [privacy policy](PRIVACY.md) ([web version](https://pinguarmy.github.io/ai-chat-exporter/PRIVACY.md)).
+Local exports are generated in the browser. Only a confirmed **Import to Share-MD** sends the Markdown to Share-MD. The extension has no analytics or tracking. See [Privacy Policy](PRIVACY.md).
 
 ## Support
 
-Email [extensions@pengyuhao.com](mailto:extensions@pengyuhao.com) without a GitHub account, or use [GitHub Issues](https://github.com/pinguarmy/ai-chat-exporter/issues). Do not send private chats, credentials, or unredacted exports. The [optional feedback page](https://pinguarmy.github.io/ai-chat-exporter/uninstall.html) submits privately to the maintainer when you click Submit; no account, email application, or automatic submission is involved. Feedback processing and retention are described in the [privacy policy](PRIVACY.md).
+Report Share-MD issues in [the Share-MD repository](https://github.com/hycarbon-b/share-md/issues). Do not attach private conversations, credentials, or unredacted exports.
 
 ## Development
 

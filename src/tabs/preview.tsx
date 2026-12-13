@@ -1,3 +1,4 @@
+import { ShareMdImportButton } from '../components/ShareMdImportButton'
 import { ExportDiagnostics } from '../components/ExportDiagnostics'
 import { ExportCoverage } from '../components/ExportCoverage'
 import { requestSettingsPatch } from '../platform/settings-store'
@@ -196,6 +197,7 @@ export default function Preview() {
 
   const [conversation, setConversation] = useState<Conversation | null>(null)
   const [snapshot, setSnapshot] = useState<PageSnapshot | null>(null)
+  const [importError, setImportError] = useState<string | null>(null)
   const [downloading, setDownloading] = useState(false)
   const downloadController = useRef<AbortController | null>(null)
   const [mode, setMode] = useState<PreviewMode>('rendered')
@@ -602,6 +604,16 @@ export default function Preview() {
           >
             {T('Download PDF')}
           </button>
+          {!snapshot && (
+            <ShareMdImportButton
+              conversation={displayed}
+              settings={settings}
+              locale={locale}
+              disabled={downloading || noSelection}
+              className="btn btn-outline btn-header"
+              onError={setImportError}
+            />
+          )}
           {downloading && (
             <button
               className="btn btn-outline btn-header"
@@ -623,6 +635,12 @@ export default function Preview() {
           )}
         </div>
       </div>
+
+      {importError && (
+        <div className="message" role="alert">
+          {importError}
+        </div>
+      )}
 
       {/* Mode tab bar */}
       <div className="preview-tab-bar">

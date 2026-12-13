@@ -26,7 +26,7 @@ export function AboutCard({ locale, T }: { locale: Locale; T: (key: MessageKey) 
       <div className="flex justify-between items-center text-sm">
         <div className="flex-col gap-1">
           <div className="font-bold" style={{ color: 'var(--text-primary)' }}>
-            AI Chat Exporter{' '}
+            Share-MD Chat Exporter{' '}
             <span className="text-xs text-muted" style={{ fontWeight: 'normal' }}>
               v{APP_VERSION}
             </span>
@@ -35,7 +35,7 @@ export function AboutCard({ locale, T }: { locale: Locale; T: (key: MessageKey) 
         </div>
         <GithubChip
           title={t('View GitHub Repository', locale)}
-          label="github.com/pinguarmy/ai-chat-exporter"
+          label="Share-MD on GitHub"
           iconSize={12}
           iconMarginRight="6px"
           style={{ padding: '6px 12px', fontSize: '11px' }}

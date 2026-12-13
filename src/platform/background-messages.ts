@@ -21,6 +21,7 @@ import type {
   ExportablePlatform,
   ExtensionSettings
 } from '../core/types'
+import type { ShareMdDraft } from './share-md-contract'
 import type { ManualExportJob } from './manual-export-job'
 import type { PageSnapshot } from '../core/page-snapshot'
 import type { PageSnapshotPreview } from './page-snapshot-cache'
@@ -83,6 +84,7 @@ type NoData = undefined
 export interface BackgroundMessageSpec {
   START_MANUAL_EXPORT: Spec<StartManualExportData, ManualExportJob>
   STOP_MANUAL_EXPORT: Spec<NoData, true>
+  OPEN_SHARE_MD_PICKER: Spec<ShareMdDraft, true>
   PATCH_SETTINGS: Spec<Partial<ExtensionSettings>, ExtensionSettings>
   STORE_PREVIEW_SNAPSHOT: Spec<TransferableConversation, true>
   STORE_PAGE_SNAPSHOT_PREVIEW: Spec<
@@ -137,6 +139,7 @@ export type BackgroundResponseData<T extends BackgroundRequestType> =
 const REQUEST_TYPE_TABLE: Record<BackgroundRequestType, true> = {
   START_MANUAL_EXPORT: true,
   STOP_MANUAL_EXPORT: true,
+  OPEN_SHARE_MD_PICKER: true,
   PATCH_SETTINGS: true,
   STORE_PREVIEW_SNAPSHOT: true,
   STORE_PAGE_SNAPSHOT_PREVIEW: true,

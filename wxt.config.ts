@@ -34,7 +34,7 @@ export default defineConfig({
   imports: false,
   // WXT defaults Firefox to MV2; this extension ships MV3 everywhere.
   manifestVersion: 3,
-  manifest: ({ browser }) => {
+  manifest: ({ browser, mode }) => {
     const firefox = browser === 'firefox'
     return {
       name: pkg.displayName,
@@ -46,6 +46,11 @@ export default defineConfig({
       // opt-in to expanded recovery storage and keeps its default limits until then.
       permissions: firefox ? [...shared.permissions, 'unlimitedStorage'] : shared.permissions,
       optional_permissions: firefox ? [] : optional_permissions,
+      ...((browser === 'chrome' || browser === 'edge') && {
+        externally_connectable: {
+          matches: [mode === 'development' ? 'http://127.0.0.1/*' : 'https://www.share-md.cn/*']
+        }
+      }),
       // Chrome/Edge store manifests have never carried Gecko settings.
       ...(firefox && {
         browser_specific_settings: {
