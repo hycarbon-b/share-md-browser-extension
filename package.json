@@ -1,9 +1,9 @@
 {
-  "name": "ai-chat-exporter",
-  "displayName": "__MSG_extensionName__",
-  "version": "1.7.0",
+  "name": "share-md",
+  "displayName": "share-md",
+  "version": "0.0.1",
   "description": "__MSG_extensionDescription__",
-  "author": "pinguarmy",
+  "author": "Share-MD",
   "license": "MIT",
   "scripts": {
     "predev": "node scripts/generate-i18n-chunks.mjs",
@@ -104,7 +104,7 @@
     ],
     "browser_specific_settings": {
       "gecko": {
-        "id": "ai-chat-exporter@pinguarmy.github.io",
+        "id": "share-md-chat-exporter@share-md.cn",
         "strict_min_version": "140.0"
       }
     }

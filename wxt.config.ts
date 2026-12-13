@@ -36,9 +36,11 @@ export default defineConfig({
   manifestVersion: 3,
   manifest: ({ browser, mode }) => {
     const firefox = browser === 'firefox'
+    const supportsShareMd = browser === 'chrome' || browser === 'edge'
     return {
       name: pkg.displayName,
-      description: pkg.description,
+      version: pkg.version,
+      description: supportsShareMd ? pkg.description : '__MSG_extensionLocalExportDescription__',
       author: pkg.author,
       ...shared,
       // Firefox does not support unlimitedStorage as an optional permission, so it
@@ -46,7 +48,7 @@ export default defineConfig({
       // opt-in to expanded recovery storage and keeps its default limits until then.
       permissions: firefox ? [...shared.permissions, 'unlimitedStorage'] : shared.permissions,
       optional_permissions: firefox ? [] : optional_permissions,
-      ...((browser === 'chrome' || browser === 'edge') && {
+      ...(supportsShareMd && {
         externally_connectable: {
           matches: [mode === 'development' ? 'http://127.0.0.1/*' : 'https://www.share-md.cn/*']
         }

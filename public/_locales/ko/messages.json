@@ -1,10 +1,10 @@
 {
-  "extensionName": {
-    "message": "Share-MD Chat Exporter",
-    "description": "Extension name shown in stores and the browser."
-  },
   "extensionDescription": {
-    "message": "ChatGPT, Gemini, Claude, DeepSeek, Grok 대화를 무료 오픈소스로 내보냅니다.",
+    "message": "AI 대화를 Markdown으로 내보내거나 Share-MD 폴더에 저장할 수 있습니다.",
     "description": "Store summary, at most 132 characters."
+  },
+  "extensionLocalExportDescription": {
+    "message": "AI 대화를 Markdown으로 내보낼 수 있습니다.",
+    "description": "Summary for browsers without Share-MD import, at most 132 characters."
   }
 }

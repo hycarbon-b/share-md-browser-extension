@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -8,6 +8,9 @@ const repoRoot = resolve(__dirname, '..', '..')
 
 interface ManifestShape {
   name: string
+  author: string
+  version: string
+  version_name?: string
   description: string
   default_locale: string
   homepage_url: string
@@ -30,6 +33,30 @@ describe('unpacked extension delivery', () => {
     expect(verifyScript).toContain('Built role labels contain a truncated emoji surrogate')
   })
 
+  it('keeps the fork package identity, lockfile, and browser locale metadata consistent', () => {
+    const readJson = (path: string) => JSON.parse(readFileSync(resolve(repoRoot, path), 'utf8'))
+    const { name, displayName, version } = readJson('package.json')
+    const lockfile = readJson('package-lock.json')
+    expect(name).toBe('share-md')
+    expect(displayName).toBe(name)
+    expect(version).toMatch(/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/)
+    expect(lockfile).toMatchObject({ name, version, packages: { '': { name, version } } })
+
+    const locales = readdirSync(resolve(repoRoot, 'public/_locales'))
+    expect(locales).toEqual(expect.arrayContaining(['en', 'de', 'ja', 'ko', 'zh_CN', 'zh_TW']))
+    for (const locale of locales) {
+      const messages = readJson(`public/_locales/${locale}/messages.json`)
+      const share = messages.extensionDescription.message
+      const local = messages.extensionLocalExportDescription.message
+      expect(share).toContain('Share-MD')
+      expect(local).not.toContain('Share-MD')
+      for (const description of [share, local]) {
+        expect(description).toContain('Markdown')
+        expect(description.length).toBeLessThanOrEqual(132)
+      }
+    }
+  })
+
   it('keeps expanded storage optional on Chrome/Edge and verifies the browser-specific contract', () => {
     const packageJson = JSON.parse(readFileSync(resolve(repoRoot, 'package.json'), 'utf8'))
     const verifyScript = readFileSync(resolve(repoRoot, 'scripts/verify-build.js'), 'utf8')
@@ -43,12 +70,13 @@ describe('unpacked extension delivery', () => {
     expect(verifyScript).toContain('Optional expanded storage permission is missing')
   })
 
-  it('derives the Chrome and Firefox manifests from one WXT config', async () => {
+  it('derives the Chrome, Edge and Firefox manifests from one WXT config', async () => {
     const { default: config } = await import('../../wxt.config')
     const packageJson = JSON.parse(readFileSync(resolve(repoRoot, 'package.json'), 'utf8'))
     const manifestFor = (browser: string) =>
       (config.manifest as unknown as (env: { browser: string }) => ManifestShape)({ browser })
     const chrome = manifestFor('chrome')
+    const edge = manifestFor('edge')
     const firefox = manifestFor('firefox')
 
     expect(config.manifestVersion).toBe(3)
@@ -57,18 +85,23 @@ describe('unpacked extension delivery', () => {
     expect(chrome.optional_permissions).toEqual(['unlimitedStorage'])
     expect(chrome.browser_specific_settings).toBeUndefined()
     expect(chrome.host_permissions).toEqual(packageJson.manifest.host_permissions)
+    expect(edge).toEqual(chrome)
 
     expect(firefox.permissions).toEqual([...packageJson.manifest.permissions, 'unlimitedStorage'])
     expect(firefox.optional_permissions).toEqual([])
     expect(firefox.host_permissions).toEqual(chrome.host_permissions)
     expect(firefox.browser_specific_settings?.gecko).toEqual({
-      id: 'ai-chat-exporter@pinguarmy.github.io',
+      id: 'share-md-chat-exporter@share-md.cn',
       strict_min_version: '140.0',
       data_collection_permissions: { required: ['none'] }
     })
-    for (const manifest of [chrome, firefox]) {
-      expect(manifest.name).toBe('__MSG_extensionName__')
-      expect(manifest.description).toBe('__MSG_extensionDescription__')
+    expect(chrome.description).toBe('__MSG_extensionDescription__')
+    expect(firefox.description).toBe('__MSG_extensionLocalExportDescription__')
+    for (const manifest of [chrome, edge, firefox]) {
+      expect(manifest.name).toBe('share-md')
+      expect(manifest.version).toBe(packageJson.version)
+      expect(manifest.version_name).toBeUndefined()
+      expect(manifest.author).toBe('Share-MD')
       expect(manifest.default_locale).toBe('en')
       expect(manifest.homepage_url).toBe(packageJson.manifest.homepage_url)
     }

@@ -3,16 +3,15 @@ import { createLogger } from '../core/logger'
 const log = createLogger('Support')
 
 export const SUPPORT_URL = 'https://github.com/hycarbon-b/share-md/issues'
-export const UNINSTALL_URL = 'https://pinguarmy.github.io/ai-chat-exporter/uninstall.html'
 
-/** Register on worker startup too, so existing installations receive the URL. */
-export async function registerUninstallFeedback(): Promise<void> {
+/** Clear any URL left behind by a previous upstream build loaded at the same path. */
+export async function clearUninstallRedirect(): Promise<void> {
   try {
     if (typeof chrome.runtime.setUninstallURL === 'function') {
-      await chrome.runtime.setUninstallURL(UNINSTALL_URL)
+      await chrome.runtime.setUninstallURL('')
     }
   } catch {
-    log.warn('Could not register optional uninstall feedback')
+    log.warn('Could not clear uninstall redirect')
   }
 }
 

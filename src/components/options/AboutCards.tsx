@@ -5,6 +5,7 @@
 import { SUPPORT_URL, supportLabel } from '../../platform/support'
 import { GithubChip } from '../icons'
 import { t, type Locale, type MessageKey } from '../../core/i18n'
+import { APP_NAME } from '../../platform/branding'
 import { APP_VERSION } from './options-constants'
 
 export function SupportCard({ locale }: { locale: Locale }) {
@@ -26,12 +27,11 @@ export function AboutCard({ locale, T }: { locale: Locale; T: (key: MessageKey) 
       <div className="flex justify-between items-center text-sm">
         <div className="flex-col gap-1">
           <div className="font-bold" style={{ color: 'var(--text-primary)' }}>
-            Share-MD Chat Exporter{' '}
+            {APP_NAME}{' '}
             <span className="text-xs text-muted" style={{ fontWeight: 'normal' }}>
-              v{APP_VERSION}
+              {APP_VERSION}
             </span>
           </div>
-          <div className="text-xs text-muted">MIT License &bull; Free and Open Source Software</div>
         </div>
         <GithubChip
           title={t('View GitHub Repository', locale)}

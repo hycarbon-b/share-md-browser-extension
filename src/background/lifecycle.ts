@@ -23,6 +23,7 @@ import { resumeManualJobFromAlarm } from '../platform/manual-export-job'
 import { isScheduledRunActive, startScheduledExport } from './scheduled-export'
 import { getScheduledExportSettings } from './scheduled-settings'
 import { createLogger, errorName } from '../core/logger'
+import { clearUninstallRedirect } from '../platform/support'
 
 const log = createLogger('Lifecycle')
 
@@ -77,6 +78,7 @@ export async function syncScheduledExportAlarm(): Promise<void> {
 /** Listen for extension installation. */
 export function registerInstallListener(): void {
   chrome.runtime.onInstalled.addListener(details => {
+    if (details.reason === 'install' || details.reason === 'update') void clearUninstallRedirect()
     if (details.reason === 'install') {
       // Set default settings on first install
       void chrome.storage.local

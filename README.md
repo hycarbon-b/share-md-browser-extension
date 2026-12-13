@@ -1,6 +1,6 @@
 <div align="center">
 
-# Share-MD Chat Exporter
+# share-md
 
 English | [简体中文](README.zh-CN.md)
 
@@ -21,7 +21,7 @@ This is the Share-MD fork of [pinguarmy/ai-chat-exporter](https://github.com/pin
 
 ## Install
 
-This fork is not in the browser stores yet. Upstream store packages do not include Share-MD import.
+Version **[0.0.1](docs/releases/0.0.1.md)** is available for local Chrome and Edge testing. This fork is not in the browser stores yet. Upstream store packages do not include Share-MD import.
 
 1. Use a Node version supported by `package.json` and run `npm ci`.
 2. Run `npx wxt build -b chrome` (or `npx wxt build -b edge`).
@@ -47,7 +47,7 @@ The quick panel only exports conversations the provider reader can verify. The u
 
 ## Privacy
 
-Local exports are generated in the browser. Only a confirmed **Import to Share-MD** sends the Markdown to Share-MD. The extension has no analytics or tracking. See [Privacy Policy](PRIVACY.md).
+Local exports are generated in the browser. Choosing **Export to Share-MD** opens the folder picker; the Markdown is sent to Share-MD only after you confirm. The extension has no analytics or tracking. See [Privacy Policy](PRIVACY.md).
 
 ## Support
 

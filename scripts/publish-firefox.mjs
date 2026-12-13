@@ -28,7 +28,8 @@ const secret = process.env.PLASMO_FIREFOX_SECRET
 const args = process.argv.slice(2)
 const uploadOnly = args.includes('--upload-only')
 const dryRun = args.includes('--dry-run')
-const addonId = 'ai-chat-exporter@pinguarmy.github.io'
+const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'))
+const addonId = pkg.manifest.browser_specific_settings.gecko.id
 const firefoxZipPath = path.resolve(rootDir, 'ai-chat-exporter-firefox.zip')
 const sourceZipPath = path.resolve(rootDir, 'ai-chat-exporter-source.zip')
 

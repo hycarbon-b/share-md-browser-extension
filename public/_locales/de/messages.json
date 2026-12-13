@@ -1,10 +1,10 @@
 {
-  "extensionName": {
-    "message": "Share-MD Chat Exporter",
-    "description": "Extension name shown in stores and the browser."
-  },
   "extensionDescription": {
-    "message": "Kostenloser Open-Source-Export für Unterhaltungen aus ChatGPT, Gemini, Claude, DeepSeek und Grok.",
+    "message": "Exportiere KI-Chats als Markdown oder speichere sie in einem Share-MD-Ordner.",
     "description": "Store summary, at most 132 characters."
+  },
+  "extensionLocalExportDescription": {
+    "message": "Exportiere KI-Chats als Markdown.",
+    "description": "Summary for browsers without Share-MD import, at most 132 characters."
   }
 }

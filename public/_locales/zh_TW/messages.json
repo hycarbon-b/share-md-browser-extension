@@ -1,10 +1,10 @@
 {
-  "extensionName": {
-    "message": "Share-MD 對話匯出",
-    "description": "Extension name shown in stores and the browser."
-  },
   "extensionDescription": {
-    "message": "免費開源，匯出 ChatGPT、Gemini、Claude、DeepSeek 與 Grok 的對話。",
+    "message": "將 AI 對話匯出為 Markdown，或儲存到 Share-MD 的指定資料夾。",
     "description": "Store summary, at most 132 characters."
+  },
+  "extensionLocalExportDescription": {
+    "message": "將 AI 對話匯出為 Markdown。",
+    "description": "Summary for browsers without Share-MD import, at most 132 characters."
   }
 }

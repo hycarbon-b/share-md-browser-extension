@@ -1,90 +1,48 @@
-# Privacy Policy — Share-MD Chat Exporter
+# Privacy Policy — share-md browser extension
 
 **Last updated: December 13, 2026**
 
-## Overview
+This policy covers the share-md browser extension, including its Markdown download and Share-MD import features. The extension processes conversation data to perform exports. It does not sell conversation data or use it for advertising or cross-site tracking.
 
-Share-MD Chat Exporter is a browser extension that helps you export your AI chat conversations
-to Markdown, PDF or ZIP files. Formatting and local downloads happen in your browser.
+## What the extension accesses
 
-## Data Collection
+- **Conversation data.** Depending on the AI service and export settings, the extension uses conversation text, code, titles, timestamps, conversation IDs and URLs, and references to images or other content. It uses this data to identify the conversation, retrieve messages, and format the export.
+- **AI service sessions.** The extension uses your existing signed-in session to request conversation data from ChatGPT, Gemini, Claude, DeepSeek, or Grok. When needed to make those requests, it uses service-specific session values only with the relevant AI service. Gemini's request credentials are kept in the browser’s memory-backed extension storage (`chrome.storage.session`) when available and may fall back to extension-local storage on disk. These credentials are not synced across devices or sent to Share-MD.
+- **Browser-local settings and records.** The extension stores preferences, export history and progress, and temporary snapshots locally. If you enable scheduled exports, it also stores the conversation identifiers and activity or download records needed to run the schedule and avoid repeated downloads. Optional recovery can retain snapshots of page content. Disabling recovery does not remove other export caches or records.
 
-**Local downloads are not sent to Share-MD.** If you choose **Import to Share-MD**, the extension stages the generated Markdown in extension-local storage. Only the Share-MD picker tab that the extension opened can retrieve it. The picker requests the Markdown when you confirm, then sends it with the chosen path to Share-MD. The draft is available for up to 20 minutes, and removed on cancellation, success or tab closure when the browser can complete cleanup. Share-MD authentication stays on Share-MD. AI platform credentials and raw provider responses are not sent as part of this import. Delete imported copies from your Share-MD workspace if you no longer want them.
+## Where data goes
 
-The extension accesses the following data solely to perform exports:
+### Export to Markdown
 
-- **Conversation content**: The text, code blocks, and metadata of conversations you choose to export from ChatGPT, Gemini, Claude, DeepSeek, and Grok.
-- **Authentication tokens**: Session tokens from AI platforms (stored locally) to access conversation APIs for user-initiated exports. These tokens are used only with the platform you are already signed in to and are never sent to extension-operated servers.
-- **User preferences**: Your export settings (filename format, download folder, format preferences) stored in your browser's local storage.
+The extension creates the Markdown file in your browser and saves it through the browser's download manager. This action does not upload the file to Share-MD. The AI service still receives the requests needed to retrieve the conversation. If an export retains remote image URLs, opening it in another application may cause that application to request those images from their hosts. Preview or PDF tools, where available, may also request images directly from their hosts when images are enabled.
 
-## Data Storage
+### Export to Share-MD (Chrome and Edge)
 
-Extension export data and preferences are stored locally using the `chrome.storage` API:
+1. When you choose **Export to Share-MD**, the extension stages a Markdown draft and proposed filename in extension-local storage and opens a Share-MD folder picker. The authorized picker tab can read the proposed filename before you confirm. The Share-MD site checks your session and fetches the workspace and folder information needed for the picker.
+2. When you confirm, the picker retrieves the Markdown and sends it, with the chosen file path, to Share-MD over HTTPS in the production build. The service uses your Share-MD session and workspace permissions to create the file. The import does not send AI service credentials or raw provider responses.
+3. Share-MD stores the new file in the selected workspace using its Cloudflare-hosted service. Who can access the file depends on that workspace's permissions and any sharing or publishing you enable. If you need to sign in, Share-MD handles account authentication through GitHub; the extension does not collect your GitHub credentials, and the import does not send the Markdown to GitHub.
 
-- `chrome.storage.local`: Export settings, recent export records, scheduled-export status, the most recent manual export queue (conversation IDs/titles/URLs, a settings snapshot, progress, and browser resource IDs), temporary conversation snapshots, and optional recovery drafts. The manual queue is replaced by the next queue; its transcript bodies are not stored in the queue record. Existing temporary export snapshots and new page-preview snapshots expire after one hour; cleanup may occur later if the browser is closed or storage operations fail. The new page-preview cache allows at most 1 MiB per entry, 2 MiB overall, and 20 entries. Older automatic DOM fallback caching still exists independently; turning off optional recovery does not mean the extension stores no conversation content.
-- The optional ChatGPT recent-activity schedule stores conversation IDs, activity timestamps and pending download information locally to avoid repeating unchanged exports. It does not store chat text or raw responses in these records. Clearing standard export history or deleting a file leaves the separate version records in place. Uninstalling removes browser-managed records.
-- Gemini credentials use `chrome.storage.session` when the content script can access it. This area is memory-backed and cleared when the browser session ends. If it is unavailable or inaccessible, Gemini falls back to `chrome.storage.local`, which is stored on disk. Credentials are never synced across devices.
+## Retention and deletion
 
-## Page snapshots and optional local recovery
-
-A manual Gemini page snapshot reads only conversation content loaded and readable in the page DOM at capture time. It does not establish that the provider's complete history was captured. Copy, Markdown, and PDF exports use the fixed capture and current privacy options; an existing preview cannot silently change its options. Recapture before reopening a preview with different options. A temporary preview is stored locally for at most one hour, subject to the cache limits above. A safe-share copy applies heuristic redaction, **not** a guarantee that all sensitive information is removed; review it before sharing.
-
-Local recovery is **off by default**. When you enable it for a conversation, the extension stores an initial checkpoint and later observed page-content changes locally. By default drafts are limited to 1 MiB each, 4 MiB total, and 20 drafts, retained for seven days after their last save. The recovery page lets you choose 7, 30, or 90 days, or keep drafts until you delete them. Expanded local storage is a separate explicit opt-in: with the browser's `unlimitedStorage` permission it removes the application byte limits, not the 20-draft limit or physical disk/browser constraints. Chrome and Edge request this optional permission when you enable expanded storage; Firefox declares it at installation because Firefox does not support requesting it optionally, but the application still uses default limits until you opt in. Returning to default limits or losing permission does not delete existing drafts. Storage pressure pauses new saves rather than evicting unexpired drafts. Saving can fail at storage limits; the previous successful checkpoint is retained, not an unlimited revision history. Protection does not restart automatically after a browser restart (a worker wake is not a browser restart). Stopping protection retains the draft until deletion or expiry; deleting a draft, or clearing all drafts, also stops protection for affected drafts and rejects late writes. These drafts remain in browser-managed local storage, not synced or uploaded to extension-operated servers. Delete them on the recovery page or uninstall the extension. Downloaded copies must be deleted separately.
-
-## Remote Content During Preview and PDF Export
-
-Preview and PDF export may load images from URLs included in a conversation.
-These requests go to the image host, which may be the AI platform, its CDN, or
-another website referenced in the conversation. No image content passes through
-extension-operated servers. Disable "Include images" to prevent the extension
-from rendering these remote images. Markdown files can retain remote image URLs;
-opening them in another application may cause that application to fetch the images.
-
-## Data Transmission
-
-The extension accesses the following AI platforms using your existing signed-in session for exports and schedules you enable. Remote image rendering is described above:
-
-- `chatgpt.com` / `chat.openai.com`
-- `gemini.google.com`
-- `claude.ai`
-- `deepseek.com` / `chat.deepseek.com`
-- `grok.com` / `www.grok.com`
-
-The extension sends no analytics, telemetry, or tracking data. Only a confirmed Share-MD import submits a Markdown file to Share-MD.
-
-## Data Deletion
-
-Uninstall the extension to remove its browser-managed settings, cached snapshots,
-credentials, and export records. Changing settings or clearing export history does
-not delete all extension data. Files you have already downloaded remain on your
-computer; delete those files separately if you no longer want them.
+- **Import drafts:** The Share-MD picker can retrieve a staged draft for up to 20 minutes. The extension attempts to delete it after a successful import, cancellation, or picker-tab closure. Expired drafts cannot be retrieved; physical cleanup can happen later if the browser is closed or cleanup fails.
+- **Local caches and recovery:** Temporary export and preview snapshots generally expire after one hour. Optional recovery is off by default and normally keeps drafts for seven days from the last save; you can choose a different period or retain them until you delete them. Clearing export history does not clear all caches, schedule records, or recovery drafts. Use the recovery controls to delete recovery drafts, or uninstall the extension to remove its browser-managed storage.
+- **Downloaded and imported files:** Uninstalling the extension does not delete these copies. Delete downloaded files from your device and imported files from their Share-MD workspace separately.
 
 ## Permissions
 
 | Permission | Purpose |
-|------------|---------|
-| `storage` | Store export preferences, temporary previews, export progress, and optional local recovery drafts |
-| `unlimitedStorage` | Expanded local recovery storage: optional on Chrome/Edge, declared at installation on Firefox; application opt-in is required on every browser |
-| `activeTab` | Access the current tab when you click export |
-| `downloads` | Save exported files to your computer |
-| `alarms` | Check enabled export schedules and clean up temporary snapshots |
+| --- | --- |
+| Site access for supported AI services | Detect supported conversation pages, display the floating export button, and retrieve the conversation you export or include in an enabled schedule. |
+| `activeTab` | Access the current tab when you initiate an export. |
+| `downloads` | Save exports to your device and track download results. |
+| `storage` | Store preferences, export state, temporary snapshots, and optional recovery data in the browser. |
+| `alarms` | Run enabled schedules and clean up temporary records. |
+| Optional `unlimitedStorage` on Chrome and Edge | Expand local recovery storage only if you enable it and grant the permission. |
+
+## Chrome Web Store Limited Use
+
+Our use of data obtained through the extension adheres to the [Chrome Web Store Limited Use requirements](https://developer.chrome.com/docs/webstore/program-policies/limited-use).
 
 ## Contact
 
-For privacy questions, email extensions@pengyuhao.com. For public bug reports,
-you can also use https://github.com/pinguarmy/ai-chat-exporter/issues.
-Do not post private conversations or credentials in public issues.
-
-## Changes
-
-We will update this policy if our practices change. Check the "Last updated" date above.
-
-## Optional archive and share copies
-
-Archive bundles are generated locally. Tool arguments/results are included only
-when the user enables tool trace; they can contain private material. Only
-provider-exposed ChatGPT events are currently collected. Hidden provider messages
-and raw provider payloads are not added by this feature. Archive manifests state
-that external attachments are not embedded and that hashes do not authenticate
-the provider. Share copies redact common credential patterns, report how many
-replacements were made, and require review for other private information.
+For general privacy questions, contact the maintainers through [Share-MD Issues](https://github.com/hycarbon-b/share-md/issues). Do not post conversations, credentials, or other personal information in public issues. This policy will be updated if the extension's data practices change.

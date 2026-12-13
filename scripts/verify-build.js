@@ -299,7 +299,9 @@ function verifyBundleSizesAndCatalogues() {
   )
 }
 
+assert(manifest.name === pkg.displayName, 'Built name does not match package.json')
 assert(manifest.version === pkg.version, 'Built version does not match package.json')
+assert(manifest.version_name === undefined, 'The browser must display the numeric version')
 assert(!manifest.permissions?.includes('tabs'), 'The broad tabs permission must not return')
 if (target === 'firefox') {
   assert(

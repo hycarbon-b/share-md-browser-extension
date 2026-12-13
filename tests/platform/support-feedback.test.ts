@@ -2,14 +2,14 @@ import { describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { JSDOM } from 'jsdom'
-import { registerUninstallFeedback, UNINSTALL_URL } from '../../src/platform/support'
+import { clearUninstallRedirect } from '../../src/platform/support'
 import { readCss } from '../helpers/read-css'
 
 const root = resolve(__dirname, '..', '..')
 function feedback(fetch: ReturnType<typeof vi.fn>) {
   const dom = new JSDOM(readFileSync(resolve(root, 'uninstall.html'), 'utf8'), {
     runScripts: 'outside-only',
-    url: UNINSTALL_URL
+    url: 'https://example.test/uninstall.html'
   })
   dom.window.fetch = fetch
   dom.window.eval(readFileSync(resolve(root, 'uninstall.js'), 'utf8'))
@@ -22,17 +22,20 @@ type FeedbackFetch = (
 
 const settle = () => new Promise(resolve => setTimeout(resolve, 0))
 
-describe('optional uninstall feedback', () => {
-  it('registers a static URL and tolerates unavailable APIs', async () => {
-    const setUninstallURL = vi.fn(async () => {})
-    vi.stubGlobal('chrome', { runtime: { setUninstallURL } })
-    await registerUninstallFeedback()
-    expect(setUninstallURL).toHaveBeenCalledWith(UNINSTALL_URL)
-    expect(new URL(UNINSTALL_URL).search).toBe('')
+it('clears any previous uninstall URL and tolerates unavailable APIs', async () => {
+  const setUninstallURL = vi.fn(async () => {})
+  vi.stubGlobal('chrome', { runtime: { setUninstallURL } })
+  try {
+    await clearUninstallRedirect()
+    expect(setUninstallURL).toHaveBeenCalledWith('')
     vi.stubGlobal('chrome', { runtime: {} })
-    await expect(registerUninstallFeedback()).resolves.toBeUndefined()
-  })
+    await expect(clearUninstallRedirect()).resolves.toBeUndefined()
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})
 
+describe('legacy uninstall feedback page (not opened by Share-MD)', () => {
   it('sends only on Submit and confirms successful persisted response', async () => {
     const network = vi.fn<FeedbackFetch>(async (_url, init) => ({
       ok: true,

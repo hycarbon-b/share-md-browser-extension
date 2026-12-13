@@ -4,6 +4,7 @@ import type { MessageKey } from '../../core/i18n'
  */
 
 import { MoonIcon, SettingsGearIcon, SunIcon } from '../icons'
+import { APP_NAME } from '../../platform/branding'
 import { APP_VERSION } from './options-constants'
 
 interface OptionsHeroProps {
@@ -16,9 +17,8 @@ export function OptionsHero({ theme, T, onToggleTheme }: OptionsHeroProps) {
   return (
     <header className="options-hero">
       <div className="options-hero-title">
-        <p className="options-kicker">{T('Extension Settings')}</p>
         <h1>
-          <SettingsGearIcon /> AI Chat Exporter
+          <SettingsGearIcon /> {APP_NAME}
         </h1>
       </div>
       <div className="options-hero-actions">
@@ -30,7 +30,7 @@ export function OptionsHero({ theme, T, onToggleTheme }: OptionsHeroProps) {
         >
           {theme === 'dark' ? <SunIcon size={18} /> : <MoonIcon size={18} />}
         </button>
-        <span className="options-version">v{APP_VERSION}</span>
+        <span className="options-version">{APP_VERSION}</span>
       </div>
     </header>
   )

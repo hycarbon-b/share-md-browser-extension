@@ -3,6 +3,7 @@ import { shareMdSupported } from '../../platform/share-md-contract'
 import { mergeExtensionSettings, type SettingsStorage } from '../../core/types'
 import { quickCopy, type QuickNotice } from './copy'
 import styles from './panel.css?inline'
+import brandIcon from '../../../store-assets/share-md/icon.svg?raw'
 
 const svg = (path: string) =>
   `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`
@@ -22,7 +23,7 @@ export function mountQuickPanel(root: ShadowRoot, floating: boolean) {
   container.className = floating ? 'quick floating' : 'quick toolbar'
   container.innerHTML = `
     <section class="panel" id="share-md-quick-panel" aria-labelledby="share-md-wordmark" ${floating ? 'hidden' : ''}>
-      <header><h1 id="share-md-wordmark">share<span>·</span>md</h1>
+      <header><h1 id="share-md-wordmark">share<span>-</span>md</h1>
         <button type="button" class="settings" aria-label="Settings" title="Settings">${settings}</button>
       </header>
       <div class="actions">
@@ -31,7 +32,7 @@ export function mountQuickPanel(root: ShadowRoot, floating: boolean) {
       </div>
       <p class="status" role="status" hidden></p>
     </section>
-    ${floating ? `<button type="button" class="launcher" aria-label="Share-MD" title="Share-MD" aria-expanded="false" aria-controls="share-md-quick-panel">m<span>·</span></button>` : ''}`
+    ${floating ? `<button type="button" class="launcher" aria-label="share-md" title="share-md" aria-expanded="false" aria-controls="share-md-quick-panel"><span class="launcher-mark" aria-hidden="true">${brandIcon}</span></button>` : ''}`
   root.append(style, container)
   const panel = container.querySelector<HTMLElement>('.panel')!
   const launcher = container.querySelector<HTMLButtonElement>('.launcher')

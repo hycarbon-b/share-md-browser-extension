@@ -11,8 +11,8 @@ import type {
   ScheduledExportPlatformState
 } from '../../core/types'
 
-/** App version pulled from the extension manifest (single source of truth) */
-export const APP_VERSION = chrome.runtime.getManifest()?.version ?? '1.2.0'
+/** Use the browser manifest as the single source of truth for the version. */
+export const APP_VERSION = chrome.runtime.getManifest().version
 
 /** Platform display names */
 export const PLATFORM_LABELS: Record<ExportablePlatform, string> = {
