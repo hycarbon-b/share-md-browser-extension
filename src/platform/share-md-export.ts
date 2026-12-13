@@ -7,7 +7,10 @@ import { prepareShareCopy } from '../core/share-copy'
 import type { Conversation, ExtensionSettings } from '../core/types'
 import { sendBackgroundMessage } from './background-messages'
 
-export async function importInShareMd(conversation: Conversation, settings?: ExtensionSettings) {
+export async function prepareMarkdownDraft(
+  conversation: Conversation,
+  settings?: ExtensionSettings
+) {
   const options = {
     ...buildExportOptions('markdown', settings),
     archiveBundle: false,
@@ -21,10 +24,14 @@ export async function importInShareMd(conversation: Conversation, settings?: Ext
     ? generateFilename(settings.filenamePattern, naming)
     : sanitizeFilename(naming.title || '')
   const filename = `${(base || 'conversation').replace(/^\.+/, '') || 'conversation'}${partialFilenameSuffix(conversation)}.md`
-  const markdown = conversationToMarkdown(conversation, options)
+  return { filename, markdown: conversationToMarkdown(conversation, options) }
+}
+
+export async function importInShareMd(conversation: Conversation, settings?: ExtensionSettings) {
+  const draft = await prepareMarkdownDraft(conversation, settings)
   const result = await sendBackgroundMessage({
     type: 'OPEN_SHARE_MD_PICKER',
-    data: { filename, markdown }
+    data: draft
   })
   if (result?.data !== true) throw new Error(result?.error || 'Could not open Share-MD')
 }

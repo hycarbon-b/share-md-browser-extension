@@ -30,3 +30,7 @@
 - Retire obsolete branches only after confirming ancestry, patch/tree equivalence, or preserving a recoverable archive reference. Do not merge obsolete code merely to make Git ancestry look clean.
 - End with a clean working tree and local/remote `main` at the same commit. If checks, permissions, or external services block this, report the exact blocker and preserved work; do not claim synchronization succeeded.
 - Publishing store releases remains a separate operation from committing and synchronizing source code.
+
+## Share-MD quick export
+
+- 2026-12-13: Replaced the toolbar popup with Share-MD quick actions and reused the panel in a floating entry on supported conversation pages. Development and browser evidence are kept in the parent repository's `dev-logs/2026-12-13-browser-extension-import/`.

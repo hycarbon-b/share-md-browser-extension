@@ -5,6 +5,8 @@ import {
   type ShareMdDraft
 } from '../platform/share-md-contract'
 
+export const SHARE_MD_SIZE_ERROR = 'Share-MD accepts one Markdown file up to 5 MB'
+
 const TTL_MS = 20 * 60_000
 const ALARM = 'expire-share-md-drafts'
 const STORE = 'drafts'
@@ -86,6 +88,11 @@ export async function openShareMdPicker(
   ) {
     return { error: 'Invalid Share-MD export source' }
   }
+  return stageShareMdDraft(data)
+}
+
+/** Internal entry point for a draft built by the quick-export worker. */
+export async function stageShareMdDraft(data: ShareMdDraft): Promise<BackgroundResponse<true>> {
   if (
     !data ||
     typeof data.filename !== 'string' ||
@@ -94,7 +101,7 @@ export async function openShareMdPicker(
     !data.markdown.trim() ||
     new TextEncoder().encode(data.markdown).length > 5 * 1024 * 1024
   ) {
-    return { error: 'Share-MD accepts one Markdown file up to 5 MB' }
+    return { error: SHARE_MD_SIZE_ERROR }
   }
   const id = crypto.randomUUID()
   const picker = await chrome.windows.create({

@@ -51,6 +51,8 @@ const VALID: { [T in BackgroundRequestType]: BackgroundRequestOf<T> } = {
     data: { items: [item], settings: DEFAULT_SETTINGS }
   },
   STOP_MANUAL_EXPORT: { type: 'STOP_MANUAL_EXPORT' },
+  QUICK_EXPORT: { type: 'QUICK_EXPORT', data: { action: 'markdown' } },
+  OPEN_QUICK_EXPORT_SETTINGS: { type: 'OPEN_QUICK_EXPORT_SETTINGS' },
   OPEN_SHARE_MD_PICKER: {
     type: 'OPEN_SHARE_MD_PICKER',
     data: { filename: 'test.md', markdown: '# Test' }
@@ -100,7 +102,7 @@ const VALID: { [T in BackgroundRequestType]: BackgroundRequestOf<T> } = {
 describe('isBackgroundRequest', () => {
   it('lists exactly the 25 message types the worker handles', () => {
     expect([...BACKGROUND_REQUEST_TYPES].sort()).toEqual(Object.keys(VALID).sort())
-    expect(BACKGROUND_REQUEST_TYPES).toHaveLength(25)
+    expect(BACKGROUND_REQUEST_TYPES).toHaveLength(27)
   })
 
   it.each(Object.entries(VALID))('accepts a valid %s request', (_type, request) => {

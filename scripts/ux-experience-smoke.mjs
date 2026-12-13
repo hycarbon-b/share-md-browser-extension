@@ -101,7 +101,7 @@ try {
   }
   let recentDownload
   const setup = await context.newPage()
-  await setup.goto(`${prefix}/popup.html`)
+  await setup.goto(`${prefix}/tabs/export-workspace.html`)
   const cdp = await context.newCDPSession(setup)
   await cdp.send('Browser.setDownloadBehavior', { behavior: 'default', eventsEnabled: true })
   await setup.evaluate(async () =>
@@ -116,7 +116,7 @@ try {
   )
   await setup.close()
   await context.addInitScript(() => {
-    if (!location.pathname.endsWith('/popup.html')) return
+    if (!location.pathname.endsWith('/tabs/export-workspace.html')) return
     const scenario = new URLSearchParams(location.search).get('ux') || 'unsupported'
     const homepage = scenario === 'homepage'
     const blocked = scenario === 'blocked'
@@ -180,7 +180,7 @@ try {
   ]) {
     const page = await context.newPage()
     page.on('pageerror', error => errors.push(`${scenario}: ${error.message}`))
-    await page.goto(`${prefix}/popup.html?sourceTab=70&ux=${scenario}`)
+    await page.goto(`${prefix}/tabs/export-workspace.html?sourceTab=70&ux=${scenario}`)
     await page.getByText(expected, { exact: false }).first().waitFor({ state: 'visible' })
     await page.locator('.popup-container').screenshot({ path: path.join(proof, `${scenario}.png`) })
     const body = await page.locator('body').innerText()
@@ -387,7 +387,7 @@ try {
   if (process.env.UX_REVIEW_PHASE !== 'baseline') {
     for (const locale of ['en', 'zh-CN', 'zh-TW', 'de', 'ja', 'ko']) {
       const page = await context.newPage()
-      await page.goto(`${prefix}/popup.html?sourceTab=70&ux=current`)
+      await page.goto(`${prefix}/tabs/export-workspace.html?sourceTab=70&ux=current`)
       await page.evaluate(async locale => {
         const { settings } = await chrome.storage.local.get('settings')
         await chrome.storage.local.set({ settings: { ...settings, locale, theme: 'light' } })

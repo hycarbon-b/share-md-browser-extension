@@ -12,6 +12,7 @@ import type {
 } from '../platform/background-messages'
 import { isBackgroundRequest } from '../platform/background-messages'
 import type { MessagePayload } from '../core/types'
+import { handleQuickExport, openQuickExportSettings } from './quick-export'
 import { openShareMdPicker } from './share-md-import'
 import { persistSettingsPatch } from '../platform/settings-store'
 import {
@@ -54,6 +55,8 @@ export type BackgroundHandlerTable = { [T in BackgroundRequestType]: BackgroundH
 export const HANDLERS: BackgroundHandlerTable = {
   START_MANUAL_EXPORT: handleStartManualExport,
   STOP_MANUAL_EXPORT: handleStopManualExport,
+  QUICK_EXPORT: handleQuickExport,
+  OPEN_QUICK_EXPORT_SETTINGS: openQuickExportSettings,
   OPEN_SHARE_MD_PICKER: openShareMdPicker,
   PATCH_SETTINGS: async ({ data }) => ({ data: await persistSettingsPatch(data) }),
   STORE_PREVIEW_SNAPSHOT: handleStorePreviewSnapshot,

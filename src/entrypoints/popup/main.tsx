@@ -1,4 +1,5 @@
-import Page from '../../popup'
-import { mountPage } from '../../mount-page'
+import { mountQuickPanel } from '../../components/quick-export/panel'
+import './style.css'
 
-mountPage(Page)
+const root = document.getElementById('root')!
+mountQuickPanel(root.attachShadow({ mode: 'open' }), false)

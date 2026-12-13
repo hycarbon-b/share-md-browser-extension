@@ -218,18 +218,30 @@ async function main() {
       `Service worker started (${path.basename(new URL(serviceWorker.url()).pathname)}) id=${extensionId}`
     )
 
-    const popup = await openExtensionPage(context, extensionId, popupPath, errors, 'popup')
-    await assertVisibleText(popup, 'AI Chat Exporter', 'popup')
-    await assertVisibleText(popup, 'Current Chat', 'popup')
-    await assertVisibleText(popup, 'No Chat Detected', 'popup')
-    console.log('popup.html rendered')
+    const toolbar = await openExtensionPage(context, extensionId, popupPath, errors, 'quick export')
+    for (const name of ['Export to Markdown', 'Export to Share-MD', 'Settings']) {
+      await toolbar.getByRole('button', { name, exact: true }).waitFor({ state: 'visible' })
+    }
+    if ((await toolbar.getByRole('button').count()) !== 3) fail('Quick export has extra actions')
+    await toolbar.close()
+    const workspacePath = requirePageFile(extDir, 'tabs/export-workspace.html')
+    const popup = await openExtensionPage(
+      context,
+      extensionId,
+      workspacePath,
+      errors,
+      'legacy workspace'
+    )
+    await assertVisibleText(popup, 'Current Chat', 'legacy workspace')
+    await assertVisibleText(popup, 'No Chat Detected', 'legacy workspace')
+    console.log('Quick toolbar and retained workspace rendered')
 
     // Reproduce homepage/current-read failures independently of account history.
     // All Chrome replies are synthetic; this does not access a provider session.
     const home = await openExtensionPage(
       context,
       extensionId,
-      popupPath,
+      workspacePath,
       errors,
       'homepage regression'
     )
@@ -974,7 +986,7 @@ async function main() {
     const launcher = await openExtensionPage(
       context,
       extensionId,
-      popupPath,
+      workspacePath,
       errors,
       'background launcher'
     )
@@ -1300,7 +1312,7 @@ async function main() {
     const fallback = await openExtensionPage(
       context,
       extensionId,
-      popupPath,
+      workspacePath,
       errors,
       'unverified export fallback'
     )

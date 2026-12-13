@@ -4,7 +4,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Export AI conversations locally or import selected messages into Share-MD.**
+**Export an AI conversation to Markdown or save it in Share-MD.**
 
 This is the Share-MD fork of [pinguarmy/ai-chat-exporter](https://github.com/pinguarmy/ai-chat-exporter), under the upstream MIT license.
 
@@ -13,11 +13,7 @@ This is the Share-MD fork of [pinguarmy/ai-chat-exporter](https://github.com/pin
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![WXT](https://img.shields.io/badge/Built_with-WXT-67d55e.svg)](https://wxt.dev)
 
-<br/>
-
-![AI Chat Exporter popup on a ChatGPT page](store-assets/screenshots/ai-chat-exporter-chatgpt.png)
-
-[Install](#install) · [Features](#features) · [Usage](#usage) · [Privacy](#privacy) · [Support](#support) · [Development](#development)
+[Install](#install) · [Quick Export](#quick-export) · [Privacy](#privacy) · [Support](#support) · [Development](#development)
 
 </div>
 
@@ -30,7 +26,7 @@ This fork is not in the browser stores yet. Upstream store packages do not inclu
 1. Use a Node version supported by `package.json` and run `npm ci`.
 2. Run `npx wxt build -b chrome` (or `npx wxt build -b edge`).
 3. In `chrome://extensions` or `edge://extensions`, enable Developer mode and load `build/chrome-mv3` or `build/edge-mv3` as an unpacked extension.
-4. In Quick Export or Preview, choose **Import to Share-MD**. Sign in if needed, choose a writable folder, and confirm. It imports one Markdown file without overwriting or starting a site build. Local downloads are unchanged.
+4. Refresh an existing AI conversation after loading or reloading the extension. Open the toolbar popup or the floating Share-MD icon, then choose **Export to Markdown** or **Export to Share-MD**. For Share-MD, sign in if needed, choose a writable folder, and confirm. It imports one Markdown file without overwriting or starting a site build.
 
 The production build needs the Share-MD `/extension/import` route deployed. Build against a local Share-MD Worker at `http://127.0.0.1:8787` with `npx wxt build -b chrome --mode development`, then load `build/chrome-mv3-dev`.
 
@@ -41,25 +37,13 @@ The production build needs the Share-MD `/extension/import` route deployed. Buil
 - **Editable Markdown:** structured `.md` with code blocks, LaTeX and optional metadata.
 - **Archive ZIP:** Markdown plus `references.json`, `trace.json`, a `manifest.json` that hashes each payload, and inline artifact files. External attachments are not downloaded and the manifest says so.
 
-## Features
-
-- **Single conversation or bulk.** Export the open chat, or load your signed-in history and export many conversations at once with search, date and quantity rules.
-- **Preview and message selection.** Copy or download all messages, hand-picked messages, or just the last answer. Partial exports are always labelled as partial.
-- **Completeness-aware.** The exporter uses provider data when it can verify it and says so when it cannot. A visible-page snapshot is never presented as a complete archive; see the [user guide](docs/user-guide.md#capture-the-visible-page).
-- **Scheduled auto-export.** Optional Markdown-only runs on a bounded schedule, while the browser and extension are running.
-- **Filenames and folders.** Template tokens such as `{date}`, `{title}`, `{platform}` and `{last_message_datetime}`; save to the Downloads root, per-platform folders or a custom folder. Unicode titles are preserved.
-- **Share copy.** Optionally redact common credential patterns before sharing. It is a heuristic, not anonymization; always review the result.
-- **Optional local recovery** for page snapshots, off by default.
-- **Free and open source.** MIT licensed, no extension accounts, no analytics, no paid export caps.
-
-## Usage
+## Quick Export
 
 1. Open a conversation on ChatGPT, Gemini, Claude, DeepSeek or Grok.
-2. Click the **AI Chat Exporter** toolbar icon.
-3. Choose **Editable Markdown**, **Reading PDF** or **Archive ZIP**, check the filename and output summary, then click **Export**.
-4. For many chats, open the **Bulk** tab, select conversations, and click **Export Selected**.
+2. Open the Share-MD toolbar popup or the floating icon on the conversation page.
+3. Choose **Export to Markdown** to download locally, or **Export to Share-MD** to select a destination folder. The settings icon opens extension preferences.
 
-Everything else, including selection and preview, bulk and background exports, filename tokens, download folders and scheduled export, is in the [user guide](docs/user-guide.md).
+The quick panel only exports conversations the provider reader can verify. The upstream bulk and preview engines remain in the source tree but are not exposed in the quick panel.
 
 ## Privacy
 
